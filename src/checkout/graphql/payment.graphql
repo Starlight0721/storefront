@@ -1,3 +1,4 @@
+# @description 初始化支付网关的突变
 mutation paymentGatewaysInitialize($checkoutId: ID!, $paymentGateways: [PaymentGatewayToInitialize!]) {
 	paymentGatewayInitialize(id: $checkoutId, paymentGateways: $paymentGateways) {
 		errors {
@@ -17,6 +18,7 @@ mutation paymentGatewaysInitialize($checkoutId: ID!, $paymentGateways: [PaymentG
 	}
 }
 
+# @description 初始化交易的突变
 mutation transactionInitialize(
 	$checkoutId: ID!
 	$action: TransactionFlowStrategyEnum
@@ -41,6 +43,7 @@ mutation transactionInitialize(
 	}
 }
 
+# @description 处理交易的突变
 mutation transactionProcess($id: ID!, $data: JSON) {
 	transactionProcess(id: $id, data: $data) {
 		transaction {

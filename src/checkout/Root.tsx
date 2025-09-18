@@ -17,6 +17,15 @@ import { RootViews } from "./views/RootViews";
 import { PageNotFound } from "@/checkout/views/PageNotFound";
 import "./index.css";
 
+/**
+ * @description 'use client' 标志这是一个客户端组件。
+ *
+ *              Checkout 应用的根组件。
+ *              它负责设置 Urql 客户端、处理认证状态变更以及渲染根视图。
+ * @param {{ saleorApiUrl: string }} props - 组件的 props。
+ * @param {string} props.saleorApiUrl - Saleor API 的 URL。
+ * @returns {JSX.Element}
+ */
 export const Root = ({ saleorApiUrl }: { saleorApiUrl: string }) => {
 	const saleorAuthClient = useSaleorAuthContext();
 

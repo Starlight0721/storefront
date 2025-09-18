@@ -2,6 +2,13 @@
 
 import { useParams, useRouter } from "next/navigation";
 
+/**
+ * @description 'use client' 标志这是一个客户端组件。
+ *
+ *              一个渠道选择组件。
+ * @param {{channels: {id: string, name: string, slug: string, currencyCode: string}[]}} props - 组件的 props。
+ * @returns {JSX.Element}
+ */
 export const ChannelSelect = ({
 	channels,
 }: {

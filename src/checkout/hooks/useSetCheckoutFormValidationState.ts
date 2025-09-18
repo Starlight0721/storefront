@@ -5,6 +5,11 @@ import {
 	useCheckoutValidationActions,
 } from "@/checkout/state/checkoutValidationStateStore";
 
+/**
+ * @description 设置结帐表单验证状态的 Hook。
+ * @param {CheckoutFormScope} scope - 表单的范围。
+ * @returns {{setCheckoutFormValidationState: <TData extends FormDataBase>({ validateForm, setTouched, values }: Pick<UseFormReturn<TData>, "validateForm" | "setTouched" | "values">) => Promise<void>}}
+ */
 export const useSetCheckoutFormValidationState = (scope: CheckoutFormScope) => {
 	const { setValidationState } = useCheckoutValidationActions();
 

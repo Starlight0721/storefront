@@ -1,6 +1,11 @@
 import { Logo } from "./Logo";
 import { Nav } from "./nav/Nav";
 
+/**
+ * @description 页眉组件。
+ * @param {{channel: string}} props - 组件的 props。
+ * @returns {JSX.Element}
+ */
 export function Header({ channel }: { channel: string }) {
 	return (
 		<header className="sticky top-0 z-20 bg-neutral-100/50 backdrop-blur-md">

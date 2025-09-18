@@ -14,6 +14,10 @@ interface UseCheckoutFormValidationTriggerProps<TData extends FormDataBase> {
 }
 
 // tells forms to validate once the pay button is clicked
+/**
+ * @description 触发结帐表单验证的 Hook。
+ * @param {UseCheckoutFormValidationTriggerProps<TData>} props - Hook 的 props。
+ */
 export const useCheckoutFormValidationTrigger = <TData extends FormDataBase>({
 	scope,
 	form,

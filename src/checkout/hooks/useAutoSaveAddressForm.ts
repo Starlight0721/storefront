@@ -21,6 +21,11 @@ import {
 
 export type AutoSaveAddressFormData = Partial<AddressFormData>;
 
+/**
+ * @description 自动保存地址表单的 Hook。
+ * @param {FormProps<AutoSaveAddressFormData> & { scope: CheckoutUpdateStateScope }} props - Hook 的 props。
+ * @returns {UseFormReturn<AutoSaveAddressFormData> & { handleSubmit: (event: any) => Promise<void> }}
+ */
 export const useAutoSaveAddressForm = ({
 	scope,
 	...formProps

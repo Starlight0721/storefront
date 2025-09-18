@@ -1,3 +1,7 @@
+/**
+ * @description 加载器组件。
+ * @returns {JSX.Element}
+ */
 export function Loader() {
 	return (
 		<div className="text-center" aria-busy="true" role="status">
@@ -18,7 +22,7 @@ export function Loader() {
 						fill="currentFill"
 					/>
 				</svg>
-				<span className="sr-only">Loading...</span>
+				<span className="sr-only">加载中...</span>
 			</div>
 		</div>
 	);

@@ -1,3 +1,4 @@
+# @description 获取渠道列表的查询
 query ChannelsList {
 	channels {
 		id

@@ -1,3 +1,4 @@
+# @description 获取产品列表的查询
 query ProductList($first: Int = 9, $channel: String!) {
 	products(first: $first, channel: $channel) {
 		edges {

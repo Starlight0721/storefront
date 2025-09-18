@@ -1,9 +1,11 @@
+# @description 结帐错误的片段
 fragment CheckoutErrorFragment on CheckoutError {
 	message
 	field
 	code
 }
 
+# @description 礼品卡的片段
 fragment GiftCardFragment on GiftCard {
 	displayCode
 	id
@@ -12,6 +14,7 @@ fragment GiftCardFragment on GiftCard {
 	}
 }
 
+# @description 地址验证规则的片段
 fragment ValidationRulesFragment on AddressValidationData {
 	addressFormat
 	allowedFields
@@ -25,6 +28,7 @@ fragment ValidationRulesFragment on AddressValidationData {
 	}
 }
 
+# @description 支付网关的片段
 fragment PaymentGatewayFragment on PaymentGateway {
 	id
 	name
@@ -35,6 +39,7 @@ fragment PaymentGatewayFragment on PaymentGateway {
 	}
 }
 
+# @description 结帐的片段
 fragment CheckoutFragment on Checkout {
 	id
 	email
@@ -107,6 +112,7 @@ fragment CheckoutFragment on Checkout {
 	}
 }
 
+# @description 结帐行的片段
 fragment CheckoutLineFragment on CheckoutLine {
 	id
 	quantity
@@ -163,6 +169,7 @@ fragment CheckoutLineFragment on CheckoutLine {
 	}
 }
 
+# @description 地址的片段
 fragment AddressFragment on Address {
 	id
 	city
@@ -181,12 +188,14 @@ fragment AddressFragment on Address {
 	lastName
 }
 
+# @description 获取结帐信息的查询
 query checkout($id: ID!, $languageCode: LanguageCodeEnum!) {
 	checkout(id: $id) {
 		...CheckoutFragment
 	}
 }
 
+# @description 获取渠道信息的查询
 query channel($slug: String!) {
 	channel(slug: $slug) {
 		countries {
@@ -195,6 +204,7 @@ query channel($slug: String!) {
 	}
 }
 
+# @description 更新结帐行的突变
 mutation checkoutLinesUpdate(
 	$checkoutId: ID!
 	$lines: [CheckoutLineUpdateInput!]!
@@ -210,6 +220,7 @@ mutation checkoutLinesUpdate(
 	}
 }
 
+# @description 删除结帐行的突变
 mutation checkoutLineDelete($checkoutId: ID!, $lineId: ID, $languageCode: LanguageCodeEnum!) {
 	checkoutLineDelete(id: $checkoutId, lineId: $lineId) {
 		errors {
@@ -221,6 +232,7 @@ mutation checkoutLineDelete($checkoutId: ID!, $lineId: ID, $languageCode: Langua
 	}
 }
 
+# @description 更新结帐电子邮件的突变
 mutation checkoutEmailUpdate($email: String!, $checkoutId: ID!, $languageCode: LanguageCodeEnum!) {
 	checkoutEmailUpdate(email: $email, id: $checkoutId) {
 		errors {
@@ -232,6 +244,7 @@ mutation checkoutEmailUpdate($email: String!, $checkoutId: ID!, $languageCode: L
 	}
 }
 
+# @description 将客户附加到结帐的突变
 mutation checkoutCustomerAttach($checkoutId: ID!, $languageCode: LanguageCodeEnum!) {
 	checkoutCustomerAttach(id: $checkoutId) {
 		errors {
@@ -243,6 +256,7 @@ mutation checkoutCustomerAttach($checkoutId: ID!, $languageCode: LanguageCodeEnu
 	}
 }
 
+# @description 更新结帐送货地址的突变
 mutation checkoutShippingAddressUpdate(
 	$checkoutId: ID!
 	$shippingAddress: AddressInput!
@@ -263,6 +277,7 @@ mutation checkoutShippingAddressUpdate(
 	}
 }
 
+# @description 更新结帐帐单地址的突变
 mutation checkoutBillingAddressUpdate(
 	$checkoutId: ID!
 	$billingAddress: AddressInput!
@@ -283,6 +298,7 @@ mutation checkoutBillingAddressUpdate(
 	}
 }
 
+# @description 更新结帐送货方式的突变
 mutation checkoutDeliveryMethodUpdate(
 	$checkoutId: ID!
 	$deliveryMethodId: ID!
@@ -298,12 +314,14 @@ mutation checkoutDeliveryMethodUpdate(
 	}
 }
 
+# @description 获取地址验证规则的查询
 query addressValidationRules($countryCode: CountryCode!) {
 	addressValidationRules(countryCode: $countryCode) {
 		...ValidationRulesFragment
 	}
 }
 
+# @description 添加促销代码到结帐的突变
 mutation checkoutAddPromoCode($checkoutId: ID, $promoCode: String!, $languageCode: LanguageCodeEnum!) {
 	checkoutAddPromoCode(checkoutId: $checkoutId, promoCode: $promoCode) {
 		errors {
@@ -315,6 +333,7 @@ mutation checkoutAddPromoCode($checkoutId: ID, $promoCode: String!, $languageCod
 	}
 }
 
+# @description 从结帐中删除促销代码的突变
 mutation checkoutRemovePromoCode(
 	$checkoutId: ID
 	$promoCode: String
@@ -331,6 +350,7 @@ mutation checkoutRemovePromoCode(
 	}
 }
 
+# @description 完成结帐的突变
 mutation checkoutComplete($checkoutId: ID!) {
 	checkoutComplete(id: $checkoutId) {
 		errors {

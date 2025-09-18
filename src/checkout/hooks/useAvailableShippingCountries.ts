@@ -6,6 +6,10 @@ interface UseAvailableShippingCountries {
 	availableShippingCountries: CountryCode[];
 }
 
+/**
+ * @description 获取可用送货国家的 Hook。
+ * @returns {UseAvailableShippingCountries}
+ */
 export const useAvailableShippingCountries = (): UseAvailableShippingCountries => {
 	const { checkout } = useCheckout();
 	const [{ data }] = useChannelQuery({

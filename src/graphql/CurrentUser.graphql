@@ -1,3 +1,4 @@
+# @description 获取当前用户的查询
 query CurrentUser {
 	me {
 		...UserDetails

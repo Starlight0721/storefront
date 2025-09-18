@@ -1,6 +1,10 @@
 import { type OrderFragment, useOrderQuery } from "@/checkout/graphql";
 import { getQueryParams } from "@/checkout/lib/utils/url";
 
+/**
+ * @description 获取订单信息的 Hook。
+ * @returns {{order: OrderFragment, loading: boolean}}
+ */
 export const useOrder = () => {
 	const { orderId } = getQueryParams();
 

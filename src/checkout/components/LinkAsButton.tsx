@@ -7,6 +7,16 @@ type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
 	variant?: "primary" | "secondary" | "tertiary";
 };
 
+/**
+ * @description 链接按钮组件。
+ *
+ *              此组件用于渲染一个外观与按钮相同的链接。
+ * @param {Props} props - 组件的 props。
+ * @param {ReactNode} props.children - 链接的内容。
+ * @param {string} props.href - 链接的 URL。
+ * @param {"primary" | "secondary" | "tertiary"} props.variant - 链接的变体。
+ * @returns {JSX.Element}
+ */
 export const LinkAsButton = ({ children, href, variant = "primary" }: Props) => {
 	const classes = clsx(
 		"inline-flex h-10 items-center justify-center whitespace-nowrap rounded border active:outline-none font-bold",

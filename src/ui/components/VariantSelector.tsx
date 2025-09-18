@@ -4,6 +4,11 @@ import { LinkWithChannel } from "../atoms/LinkWithChannel";
 import { type ProductListItemFragment, type VariantDetailsFragment } from "@/gql/graphql";
 import { getHrefForVariant } from "@/lib/utils";
 
+/**
+ * @description 变体选择器组件。
+ * @param {{variants: readonly VariantDetailsFragment[], product: ProductListItemFragment, selectedVariant?: VariantDetailsFragment, channel: string}} props - 组件的 props。
+ * @returns {JSX.Element | false}
+ */
 export function VariantSelector({
 	variants,
 	product,
@@ -22,7 +27,7 @@ export function VariantSelector({
 	return (
 		variants.length > 1 && (
 			<fieldset className="my-4" role="radiogroup" data-testid="VariantSelector">
-				<legend className="sr-only">Variants</legend>
+				<legend className="sr-only">变体</legend>
 				<div className="flex flex-wrap gap-3">
 					{variants.map((variant) => {
 						const isDisabled = !variant.quantityAvailable;

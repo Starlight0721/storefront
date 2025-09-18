@@ -4,6 +4,11 @@ import { ProductImageWrapper } from "@/ui/atoms/ProductImageWrapper";
 import type { ProductListItemFragment } from "@/gql/graphql";
 import { formatMoneyRange } from "@/lib/utils";
 
+/**
+ * @description 产品元素组件。
+ * @param {{product: ProductListItemFragment, loading: "eager" | "lazy", priority?: boolean}} props - 组件的 props。
+ * @returns {JSX.Element}
+ */
 export function ProductElement({
 	product,
 	loading,

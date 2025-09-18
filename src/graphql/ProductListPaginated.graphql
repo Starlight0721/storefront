@@ -1,3 +1,4 @@
+# @description 获取分页产品列表的查询
 query ProductListPaginated($first: Int!, $after: String, $channel: String!) {
 	products(first: $first, after: $after, channel: $channel) {
 		totalCount

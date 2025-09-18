@@ -1,3 +1,4 @@
+# @description 删除结帐行的突变
 mutation CheckoutDeleteLines($checkoutId: ID!, $lineIds: [ID!]!) {
 	checkoutLinesDelete(id: $checkoutId, linesIds: $lineIds) {
 		checkout {

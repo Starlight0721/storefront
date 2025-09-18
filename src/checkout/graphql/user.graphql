@@ -1,9 +1,11 @@
+# @description 账户错误的片段
 fragment AccountErrorFragment on AccountError {
 	message
 	field
 	code
 }
 
+# @description 用户的片段
 fragment UserFragment on User {
 	id
 	email
@@ -18,12 +20,14 @@ fragment UserFragment on User {
 	}
 }
 
+# @description 获取用户信息的查询
 query user {
 	user: me {
 		...UserFragment
 	}
 }
 
+# @description 用户注册的突变
 mutation userRegister($input: AccountRegisterInput!) {
 	accountRegister(input: $input) {
 		errors {
@@ -34,6 +38,7 @@ mutation userRegister($input: AccountRegisterInput!) {
 	}
 }
 
+# @description 请求重置密码的突变
 mutation requestPasswordReset($email: String!, $channel: String!, $redirectUrl: String!) {
 	requestPasswordReset(email: $email, channel: $channel, redirectUrl: $redirectUrl) {
 		errors {
@@ -44,6 +49,7 @@ mutation requestPasswordReset($email: String!, $channel: String!, $redirectUrl: 
 	}
 }
 
+# @description 删除用户地址的突变
 mutation userAddressDelete($id: ID!) {
 	accountAddressDelete(id: $id) {
 		user {
@@ -57,6 +63,8 @@ mutation userAddressDelete($id: ID!) {
 		}
 	}
 }
+
+# @description 更新用户地址的突变
 mutation userAddressUpdate($id: ID!, $address: AddressInput!) {
 	accountAddressUpdate(id: $id, input: $address) {
 		user {
@@ -71,6 +79,7 @@ mutation userAddressUpdate($id: ID!, $address: AddressInput!) {
 	}
 }
 
+# @description 创建用户地址的突变
 mutation userAddressCreate($address: AddressInput!, $type: AddressTypeEnum) {
 	accountAddressCreate(type: $type, input: $address) {
 		user {

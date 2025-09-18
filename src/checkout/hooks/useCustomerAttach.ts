@@ -4,6 +4,9 @@ import { useSubmit } from "@/checkout/hooks/useSubmit/useSubmit";
 import { useUser } from "@/checkout/hooks/useUser";
 import { useCheckout } from "@/checkout/hooks/useCheckout";
 
+/**
+ * @description 将客户附加到结帐的 Hook。
+ */
 export const useCustomerAttach = () => {
 	const { checkout, fetching: fetchingCheckout, refetch } = useCheckout();
 	const { authenticated } = useUser();

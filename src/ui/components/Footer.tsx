@@ -5,6 +5,11 @@ import { ChannelSelect } from "./ChannelSelect";
 import { ChannelsListDocument, MenuGetBySlugDocument } from "@/gql/graphql";
 import { executeGraphQL } from "@/lib/graphql";
 
+/**
+ * @description 页脚组件。
+ * @param {{channel: string}} props - 组件的 props。
+ * @returns {Promise<JSX.Element>}
+ */
 export async function Footer({ channel }: { channel: string }) {
 	const footerLinks = await executeGraphQL(MenuGetBySlugDocument, {
 		variables: { slug: "footer", channel },
@@ -76,18 +81,19 @@ export async function Footer({ channel }: { channel: string }) {
 				{channels?.channels && (
 					<div className="mb-4 text-neutral-500">
 						<label>
-							<span className="text-sm">Change currency:</span> <ChannelSelect channels={channels.channels} />
+							<span className="text-sm">更改货币:</span> <ChannelSelect channels={channels.channels} />
 						</label>
 					</div>
 				)}
 
 				<div className="flex flex-col justify-between border-t border-neutral-200 py-10 sm:flex-row">
-					<p className="text-sm text-neutral-500">Copyright &copy; {currentYear} Your Store, Inc.</p>
+					<p className="text-sm text-neutral-500">版权所有 &copy; {currentYear} Your Store, Inc.</p>
 					<p className="flex gap-1 text-sm text-neutral-500">
-						Powered by{" "}
+						由{" "}
 						<Link target={"_blank"} href={"https://saleor.io/"}>
 							Saleor
 						</Link>{" "}
+						驱动
 						<Link href={"https://github.com/saleor/saleor"} target={"_blank"} className={"opacity-30"}>
 							<Image alt="Saleor github repository" height={20} width={20} src={"/github-mark.svg"} />
 						</Link>

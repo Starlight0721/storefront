@@ -4,6 +4,10 @@ import { useCheckout } from "@/checkout/hooks/useCheckout";
 import { useSubmit } from "@/checkout/hooks/useSubmit";
 import { replaceUrl } from "@/checkout/lib/utils/url";
 
+/**
+ * @description 完成结帐的 Hook。
+ * @returns {{completingCheckout: boolean, onCheckoutComplete: () => Promise<void>}}
+ */
 export const useCheckoutComplete = () => {
 	const {
 		checkout: { id: checkoutId },

@@ -1,6 +1,11 @@
 import clsx from "clsx";
 import { LinkWithChannel } from "../atoms/LinkWithChannel";
 
+/**
+ * @description 分页组件。
+ * @param {{pageInfo: {basePathname: string, hasNextPage: boolean, readonly urlSearchParams?: URLSearchParams}}} props - 组件的 props。
+ * @returns {Promise<JSX.Element>}
+ */
 export async function Pagination({
 	pageInfo,
 }: {
@@ -21,7 +26,7 @@ export async function Pagination({
 				})}
 				aria-disabled={!pageInfo.hasNextPage}
 			>
-				Next page
+				下一页
 			</LinkWithChannel>
 		</nav>
 	);

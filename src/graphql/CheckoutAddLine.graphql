@@ -1,3 +1,4 @@
+# @description 添加产品到结帐的突变
 mutation CheckoutAddLine($id: ID!, $productVariantId: ID!) {
 	checkoutLinesAdd(id: $id, lines: [{ quantity: 1, variantId: $productVariantId }]) {
 		checkout {

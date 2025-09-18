@@ -1,3 +1,4 @@
+# @description 获取当前用户订单列表的查询
 query CurrentUserOrderList {
 	me {
 		...UserDetails

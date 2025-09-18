@@ -7,10 +7,26 @@ export interface TextInputProps<TName extends string> extends AllHTMLAttributes<
 	label: string;
 }
 
+/**
+ * @description 文本输入组件。
+ *
+ *              此组件用于渲染一个文本输入框。
+ * @param {TextInputProps<TName>} props - 组件的 props。
+ * @param {TName} props.name - 输入框的名称。
+ * @param {string} props.label - 输入框的标签。
+ * @returns {JSX.Element}
+ */
 export const TextInput = <TName extends string>(props: TextInputProps<TName>) => (
 	<Field {...props} component={TextInputComponent} />
 );
 
+/**
+ * @description 文本输入组件的内部实现。
+ *
+ *              此组件由 `TextInput` 组件使用，不应直接使用。
+ * @param {TextInputProps<TName> & FieldProps} props - 组件的 props。
+ * @returns {JSX.Element}
+ */
 export const TextInputComponent = <TName extends string>({
 	field,
 	form: { touched, errors },

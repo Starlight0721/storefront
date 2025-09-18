@@ -1,3 +1,4 @@
+# @description 变体详情的片段
 fragment VariantDetails on ProductVariant {
 	id
 	name

@@ -1,3 +1,4 @@
+# @description 产品列表项的片段
 fragment ProductListItem on Product {
 	id
 	name

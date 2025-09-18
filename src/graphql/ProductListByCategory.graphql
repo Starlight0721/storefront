@@ -1,3 +1,4 @@
+# @description 按类别获取产品列表的查询
 query ProductListByCategory($slug: String!, $channel: String!) {
 	category(slug: $slug) {
 		name

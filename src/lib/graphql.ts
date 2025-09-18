@@ -10,6 +10,14 @@ type GraphQLErrorResponse = {
 
 type GraphQLRespone<T> = { data: T } | GraphQLErrorResponse;
 
+/**
+ * @description 执行 GraphQL 操作。
+ * @param {TypedDocumentString<Result, Variables>} operation - GraphQL 操作。
+ * @param {object} options - 选项。
+ * @returns {Promise<Result>}
+ * @throws {HTTPError} 如果响应不正常。
+ * @throws {GraphQLError} 如果响应包含错误。
+ */
 export async function executeGraphQL<Result, Variables>(
 	operation: TypedDocumentString<Result, Variables>,
 	options: {
@@ -61,6 +69,9 @@ export async function executeGraphQL<Result, Variables>(
 	return body.data;
 }
 
+/**
+ * @description GraphQL 错误。
+ */
 class GraphQLError extends Error {
 	constructor(public errorResponse: GraphQLErrorResponse) {
 		const message = errorResponse.errors.map((error) => error.message).join("\n");
@@ -69,6 +80,10 @@ class GraphQLError extends Error {
 		Object.setPrototypeOf(this, new.target.prototype);
 	}
 }
+
+/**
+ * @description HTTP 错误。
+ */
 class HTTPError extends Error {
 	constructor(response: Response, body: string) {
 		const message = `HTTP error ${response.status}: ${response.statusText}\n${body}`;

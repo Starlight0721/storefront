@@ -18,6 +18,18 @@ interface SelectProps<TName extends string, TData extends string>
 	options: Option<TData>[];
 }
 
+/**
+ * @description 选择组件。
+ *
+ *              此组件用于渲染一个下拉选择框。
+ * @param {SelectProps<TName, TData>} props - 组件的 props。
+ * @param {TName} props.name - 选择框的名称。
+ * @param {TName} props.placeholder - 选择框的占位符。
+ * @param {(event: ChangeEvent<HTMLSelectElement>) => void} props.onChange - 选择框值改变时的回调函数。
+ * @param {Option<TData>[]} props.options - 选择框的选项。
+ * @param {ReactNode} props.label - 选择框的标签。
+ * @returns {JSX.Element}
+ */
 export const Select = <TName extends string, TData extends string>({
 	name,
 	placeholder,

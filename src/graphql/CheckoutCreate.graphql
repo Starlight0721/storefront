@@ -1,3 +1,4 @@
+# @description 创建结帐的突变
 mutation CheckoutCreate($channel: String!) {
 	checkoutCreate(input: { channel: $channel, lines: [] }) {
 		checkout {

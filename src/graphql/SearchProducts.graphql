@@ -1,3 +1,4 @@
+# @description 搜索产品的查询
 query SearchProducts(
 	$search: String!
 	$sortBy: ProductOrderField!

@@ -1,5 +1,9 @@
 import { getServerAuthClient } from "@/app/config";
 
+/**
+ * @description 登录表单组件。
+ * @returns {Promise<JSX.Element>}
+ */
 export async function LoginForm() {
 	return (
 		<div className="mx-auto mt-16 w-full max-w-lg">
@@ -12,7 +16,7 @@ export async function LoginForm() {
 					const password = formData.get("password")?.toString();
 
 					if (!email || !password) {
-						throw new Error("Email and password are required");
+						throw new Error("电子邮件和密码是必填项");
 					}
 
 					const { data } = await (
@@ -27,23 +31,23 @@ export async function LoginForm() {
 			>
 				<div className="mb-2">
 					<label className="sr-only" htmlFor="email">
-						Email
+						电子邮件
 					</label>
 					<input
 						type="email"
 						name="email"
-						placeholder="Email"
+						placeholder="电子邮件"
 						className="w-full rounded border bg-neutral-50 px-4 py-2"
 					/>
 				</div>
 				<div className="mb-4">
 					<label className="sr-only" htmlFor="password">
-						Password
+						密码
 					</label>
 					<input
 						type="password"
 						name="password"
-						placeholder="Password"
+						placeholder="密码"
 						autoCapitalize="off"
 						autoComplete="off"
 						className="w-full rounded border bg-neutral-50 px-4 py-2"
@@ -54,7 +58,7 @@ export async function LoginForm() {
 					className="rounded bg-neutral-800 px-4 py-2 text-neutral-200 hover:bg-neutral-700"
 					type="submit"
 				>
-					Log In
+					登录
 				</button>
 			</form>
 			<div></div>

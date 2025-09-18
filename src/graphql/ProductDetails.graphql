@@ -1,3 +1,4 @@
+# @description 获取产品详情的查询
 query ProductDetails($slug: String!, $channel: String!) {
 	product(slug: $slug, channel: $channel) {
 		id

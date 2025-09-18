@@ -1,3 +1,4 @@
+# @description 菜单项的片段
 fragment MenuItem on MenuItem {
 	id
 	name
@@ -20,6 +21,7 @@ fragment MenuItem on MenuItem {
 	url
 }
 
+# @description 通过 slug 获取菜单的查询
 query MenuGetBySlug($slug: String!, $channel: String!) {
 	menu(slug: $slug, channel: $channel) {
 		items {

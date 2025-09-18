@@ -30,6 +30,13 @@ const makeUrqlClient = () => {
 	});
 };
 
+/**
+ * @description 'use client' 标志这是一个客户端组件。
+ *
+ *              一个认证提供者组件。
+ * @param {{children: ReactNode}} props - 组件的 props。
+ * @returns {JSX.Element}
+ */
 export function AuthProvider({ children }: { children: ReactNode }) {
 	invariant(saleorApiUrl, "Missing NEXT_PUBLIC_SALEOR_API_URL env variable");
 

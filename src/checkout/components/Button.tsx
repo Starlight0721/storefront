@@ -8,6 +8,20 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 	ariaDisabled?: boolean;
 }
 
+/**
+ * @description 按钮组件。
+ *
+ *              此组件用于渲染一个可点击的按钮。
+ * @param {ButtonProps} props - 组件的 props。
+ * @param {ReactNode} props.label - 按钮的标签。
+ * @param {string} props.className - 按钮的自定义 CSS 类。
+ * @param {"primary" | "secondary" | "tertiary"} props.variant - 按钮的变体。
+ * @param {boolean} props.disabled - 是否禁用按钮。
+ * @param {string} props.type - 按钮的类型。
+ * @param {string} props.ariaLabel - 按钮的 aria-label。
+ * @param {boolean} props.ariaDisabled - 按钮的 aria-disabled。
+ * @returns {JSX.Element}
+ */
 export const Button: FC<ButtonProps> = ({
 	label,
 	className,

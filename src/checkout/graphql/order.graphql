@@ -1,8 +1,10 @@
+# @description 金额的片段
 fragment Money on Money {
 	currency
 	amount
 }
 
+# @description 订单行的片段
 fragment OrderLineFragment on OrderLine {
 	id
 	quantity
@@ -42,12 +44,14 @@ fragment OrderLineFragment on OrderLine {
 	}
 }
 
+# @description 运输的片段
 fragment ShippingFragment on ShippingMethod {
 	name
 	minimumDeliveryDays
 	maximumDeliveryDays
 }
 
+# @description 订单的片段
 fragment OrderFragment on Order {
 	id
 	number
@@ -103,6 +107,7 @@ fragment OrderFragment on Order {
 	}
 }
 
+# @description 获取订单信息的查询
 query order($id: ID!, $languageCode: LanguageCodeEnum!) {
 	order(id: $id) {
 		...OrderFragment
